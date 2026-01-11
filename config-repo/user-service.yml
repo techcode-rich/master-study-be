@@ -1,0 +1,42 @@
+# User Service Configuration
+
+server:
+  port: 8081
+
+spring:
+  application:
+    name: user-service
+
+  # Security Configuration (Azure AD)
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          # IMPORTANT: Replace {tenant-id} with your actual Azure AD Tenant ID
+          # issuer-uri: https://login.microsoftonline.com/{tenant-id}/v2.0
+          # jwk-set-uri: https://login.microsoftonline.com/{tenant-id}/discovery/v2.0/keys
+          
+          # Placeholder for development without Azure AD (will fail validation if token is checked)
+          issuer-uri: https://login.microsoftonline.com/common/v2.0
+          jwk-set-uri: https://login.microsoftonline.com/common/discovery/v2.0/keys
+
+# Eureka Configuration
+eureka:
+  instance:
+    instance-id: ${spring.application.name}:${random.value}
+
+# API Documentation
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: method
+  show-actuator: true
+
+# Logging
+logging:
+  level:
+    com.example.userservice: DEBUG
+    org.springframework.security: DEBUG

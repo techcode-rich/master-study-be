@@ -1,0 +1,42 @@
+# API Gateway Configuration
+
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      # Global timeout settings
+      httpclient:
+        connect-timeout: 5000
+        response-timeout: 30s
+      # Discovery locator (optional - we use programmatic routes)
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      # Default filters
+      default-filters:
+        - name: Retry
+          args:
+            retries: 3
+            statuses: BAD_GATEWAY,GATEWAY_TIMEOUT
+            methods: GET,POST,PUT,DELETE
+            backoff:
+              firstBackoff: 50ms
+              maxBackoff: 500ms
+              factor: 2
+              basedOnPreviousValue: false
+
+# Eureka Configuration
+eureka:
+  instance:
+    instance-id: ${spring.application.name}:${random.value}
+
+# Logging
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
+    reactor.netty.http.client: DEBUG

@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: user-service
+  config:
+    import: "optional:configserver:http://localhost:8888"
+  cloud:
+    config:
+      fail-fast: false
+      retry:
+        max-attempts: 5
+        initial-interval: 1000
+        multiplier: 1.5
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          # Fallback configuration for startup
+          issuer-uri: https://login.microsoftonline.com/common/v2.0
+          jwk-set-uri: https://login.microsoftonline.com/common/discovery/v2.0/keys
+
+server:
+  port: 8081
